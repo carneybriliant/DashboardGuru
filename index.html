@@ -1,0 +1,365 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard Guru Cerdas</title>
+</head>
+
+<body class="font-sans text-gray-800 min-h-screen pb-10">
+
+    <!-- Header / Navbar -->
+    <nav class="bg-white shadow-md sticky top-0 z-50">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between h-16 items-center">
+                <div class="flex items-center gap-3">
+                    <div class="bg-primary text-white p-2 rounded-lg">
+                        <i class="fas fa-chalkboard-teacher text-xl"></i>
+                    </div>
+                    <span class="font-bold text-xl tracking-tight text-gray-800">Dashboard<span
+                            class="text-primary">Guru</span></span>
+                </div>
+                <div class="text-sm font-medium text-gray-500" id="current-date">
+                    <!-- Tanggal akan muncul di sini -->
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Main Content -->
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 mt-8">
+
+        <!-- Welcome Message -->
+        <div class="mb-8 card-anim">
+            <h1 class="text-2xl md:text-3xl font-bold text-gray-800">Halo, Bapak/Ibu Guru! 👋</h1>
+            <p class="text-gray-600 mt-2">Siap untuk mengajar hari ini? Berikut adalah alat bantu digital Anda.</p>
+        </div>
+
+        <!-- Grid Layout for Tools -->
+        <div class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-2 gap-6">
+
+            <!-- ALAT 1: TIMER KELAS -->
+            <div class="bg-white rounded-2xl shadow-lg overflow-hidden border-t-4 border-primary card-anim"
+                style="animation-delay: 0.1s;">
+                <div class="p-6">
+                    <div class="flex items-center justify-between mb-4">
+                        <h2 class="text-lg font-bold flex items-center gap-2 text-gray-700">
+                            <i class="fas fa-clock text-primary"></i> Timer Kegiatan
+                        </h2>
+                        <span class="text-xs font-semibold bg-indigo-100 text-primary px-2 py-1 rounded">Fokus</span>
+                    </div>
+
+                    <div class="text-center py-6 bg-gray-50 rounded-xl mb-4 relative overflow-hidden group">
+                        <!-- Input Menit : Detik -->
+                        <div
+                            class="flex justify-center items-center gap-1 text-5xl md:text-6xl font-mono font-bold text-gray-800 tracking-wider z-10 relative">
+                            <input type="number" id="timer-min"
+                                class="w-24 bg-transparent text-center focus:outline-none focus:border-b-4 focus:border-primary appearance-none placeholder-gray-300"
+                                value="00" min="0" max="99" onchange="validateTime(this)">
+                            <span class="pb-2 text-gray-400">:</span>
+                            <input type="number" id="timer-sec"
+                                class="w-24 bg-transparent text-center focus:outline-none focus:border-b-4 focus:border-primary appearance-none placeholder-gray-300"
+                                value="00" min="0" max="59" onchange="validateTime(this)">
+                        </div>
+
+                        <div id="timer-status" class="text-sm text-gray-500 mt-2">Ketik waktu atau pilih tombol</div>
+
+                        <!-- Progress Bar Background -->
+                        <div id="timer-progress"
+                            class="absolute bottom-0 left-0 h-1 bg-primary transition-all duration-1000"
+                            style="width: 0%"></div>
+                    </div>
+
+                    <div class="grid grid-cols-3 gap-2 mb-4">
+                        <button onclick="setTimer(5)"
+                            class="py-1 px-2 text-sm bg-white border border-gray-300 rounded hover:bg-gray-50 transition">5
+                            Mnt</button>
+                        <button onclick="setTimer(15)"
+                            class="py-1 px-2 text-sm bg-white border border-gray-300 rounded hover:bg-gray-50 transition">15
+                            Mnt</button>
+                        <button onclick="setTimer(30)"
+                            class="py-1 px-2 text-sm bg-white border border-gray-300 rounded hover:bg-gray-50 transition">30
+                            Mnt</button>
+                    </div>
+
+                    <div class="flex gap-3">
+                        <button id="btn-start" onclick="toggleTimer()"
+                            class="flex-1 bg-primary hover:bg-indigo-700 text-white font-semibold py-2 px-4 rounded-lg transition shadow-md flex justify-center items-center gap-2">
+                            <i class="fas fa-play"></i> Mulai
+                        </button>
+                        <button onclick="resetTimer()"
+                            class="bg-gray-200 hover:bg-gray-300 text-gray-700 font-semibold py-2 px-4 rounded-lg transition">
+                            <i class="fas fa-undo"></i>
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- ALAT 2: PENGACAK SISWA -->
+            <div class="bg-white rounded-2xl shadow-lg overflow-hidden border-t-4 border-secondary card-anim"
+                style="animation-delay: 0.2s;">
+                <div class="p-6 h-full flex flex-col">
+                    <div class="flex items-center justify-between mb-4">
+                        <h2 class="text-lg font-bold flex items-center gap-2 text-gray-700">
+                            <i class="fas fa-dice text-secondary"></i> Acak Siswa
+                        </h2>
+                        <span
+                            class="text-xs font-semibold bg-pink-100 text-secondary px-2 py-1 rounded">Interaktif</span>
+                    </div>
+
+                    <div class="flex-1 flex flex-col relative">
+                        <!-- Input View -->
+                        <div id="picker-input-view" class="flex-1 flex flex-col">
+                            <textarea id="student-names"
+                                class="flex-1 w-full p-3 bg-gray-50 border border-gray-200 rounded-lg text-sm focus:ring-2 focus:ring-secondary focus:border-transparent outline-none resize-none"
+                                placeholder="Masukkan nama siswa (pisahkan dengan koma atau baris baru)...&#10;Contoh: Budi, Siti, Andi, Reza"></textarea>
+                            <div class="flex justify-between items-center mt-2">
+                                <!-- Indikator Status Penyimpanan -->
+                                <span id="save-status"
+                                    class="text-xs text-gray-400 flex items-center gap-1 transition-all">
+                                    <i class="fas fa-check-circle text-green-500"></i> Tersimpan Otomatis
+                                </span>
+                                <p class="text-xs text-gray-400 text-right"><span id="student-count">0</span> Siswa
+                                    terdaftar</p>
+                            </div>
+                        </div>
+
+                        <!-- Result View (Hidden initially) -->
+                        <div id="picker-result-view"
+                            class="hidden absolute inset-0 bg-white flex flex-col items-center justify-center text-center rounded-lg z-10">
+                            <div class="mb-2 text-gray-400 text-sm">Siswa Terpilih:</div>
+                            <div id="picked-name" class="text-3xl font-bold text-secondary mb-4">???</div>
+                            <button onclick="backToPickerInput()"
+                                class="text-xs text-gray-500 underline hover:text-gray-700">Kembali ke daftar</button>
+                        </div>
+                    </div>
+
+                    <div class="mt-4">
+                        <button onclick="pickRandomStudent()"
+                            class="w-full bg-secondary hover:bg-pink-600 text-white font-semibold py-2 px-4 rounded-lg transition shadow-md flex justify-center items-center gap-2">
+                            <i class="fas fa-magic"></i> Pilih Acak
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- ALAT 3: CATATAN GURU (TO-DO) -->
+            <div class="bg-white rounded-2xl shadow-lg overflow-hidden border-t-4 border-accent card-anim"
+                style="animation-delay: 0.3s;">
+                <div class="p-6">
+                    <div class="flex items-center justify-between mb-4">
+                        <h2 class="text-lg font-bold flex items-center gap-2 text-gray-700">
+                            <i class="fas fa-clipboard-list text-accent"></i> Catatan Cepat
+                        </h2>
+                        <button onclick="clearCompletedNotes()" class="text-xs text-red-500 hover:text-red-700"
+                            title="Hapus yang sudah selesai (dicentang)">
+                            <i class="fas fa-trash-alt"></i> Bersihkan Selesai
+                        </button>
+                    </div>
+
+                    <div class="flex gap-2 mb-4">
+                        <input type="text" id="note-input"
+                            class="flex-1 border border-gray-300 rounded-lg px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-accent"
+                            placeholder="Tulis tugas / pengingat..." onkeypress="handleNoteEnter(event)">
+                        <button onclick="addNote()"
+                            class="bg-accent hover:bg-emerald-600 text-white px-4 py-2 rounded-lg transition">
+                            <i class="fas fa-plus"></i>
+                        </button>
+                    </div>
+
+                    <ul id="notes-list" class="space-y-2 max-h-48 overflow-y-auto pr-2">
+                        <!-- Notes will be injected here -->
+                        <li class="text-center text-gray-400 text-sm py-4">Belum ada catatan hari ini.</li>
+                    </ul>
+                </div>
+            </div>
+
+            <!-- ALAT 4: REKAP NILAI SISWA -->
+            <div class="bg-white rounded-2xl shadow-lg overflow-hidden border-t-4 border-yellow-500 card-anim"
+                style="animation-delay: 0.4s;">
+                <div class="p-6 flex flex-col h-full">
+                    <div class="flex items-center justify-between mb-4">
+                        <h2 class="text-lg font-bold flex items-center gap-2 text-gray-700">
+                            <i class="fas fa-chart-bar text-yellow-500"></i> Rekap Nilai
+                        </h2>
+                        <button onclick="clearAllGrades()" class="text-xs text-red-400 hover:text-red-600 transition"
+                            title="Hapus Semua Data">
+                            <i class="fas fa-trash"></i> Reset
+                        </button>
+                    </div>
+
+                    <!-- Input Form (Add New - Responsive Grid) -->
+                    <div class="grid grid-cols-12 gap-2 mb-3 bg-yellow-50 p-3 rounded-lg border border-yellow-100">
+                        <!-- Row 1 Input -->
+                        <div class="col-span-12 md:col-span-4">
+                            <input type="text" id="input-student-name"
+                                class="w-full border border-gray-300 rounded-lg px-3 py-2 text-xs focus:outline-none focus:ring-2 focus:ring-yellow-400"
+                                placeholder="Nama Siswa..." onkeypress="handleGradeEnter(event)">
+                        </div>
+                        <div class="col-span-6 md:col-span-4">
+                            <input type="text" id="input-student-subject"
+                                class="w-full border border-gray-300 rounded-lg px-3 py-2 text-xs focus:outline-none focus:ring-2 focus:ring-yellow-400"
+                                placeholder="Mapel (Matematika)" onkeypress="handleGradeEnter(event)">
+                        </div>
+                        <div class="col-span-6 md:col-span-4">
+                            <input type="text" id="input-student-desc"
+                                class="w-full border border-gray-300 rounded-lg px-3 py-2 text-xs focus:outline-none focus:ring-2 focus:ring-yellow-400"
+                                placeholder="Tugas/Kategori" onkeypress="handleGradeEnter(event)">
+                        </div>
+
+                        <!-- Row 2 Input -->
+                        <div class="col-span-8 md:col-span-8">
+                            <input type="text" id="input-student-note"
+                                class="w-full border border-gray-300 rounded-lg px-3 py-2 text-xs focus:outline-none focus:ring-2 focus:ring-yellow-400"
+                                placeholder="Catatan (Mis: Remedial / Bagus)" onkeypress="handleGradeEnter(event)">
+                        </div>
+                        <div class="col-span-4 md:col-span-4 flex gap-1">
+                            <input type="number" id="input-student-score"
+                                class="w-full border border-gray-300 rounded-lg px-2 py-2 text-xs focus:outline-none focus:ring-2 focus:ring-yellow-400 text-center"
+                                placeholder="Nilai (0-100)" onkeypress="handleGradeEnter(event)">
+                            <button onclick="addStudentGrade()"
+                                class="bg-yellow-500 hover:bg-yellow-600 text-white px-3 rounded-lg transition shadow-sm flex items-center justify-center"
+                                title="Tambah Data">
+                                <i class="fas fa-plus"></i>
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Table List -->
+                    <div class="flex-1 overflow-hidden flex flex-col border border-gray-100 rounded-lg mb-3 bg-white">
+                        <div
+                            class="bg-gray-50 text-gray-500 text-[10px] md:text-xs font-semibold uppercase tracking-wider flex border-b border-gray-100 items-center">
+                            <div class="p-2 flex-[2]">Nama</div>
+                            <div class="p-2 flex-1 hidden md:block">Mapel</div>
+                            <div class="p-2 flex-1">Catatan</div>
+                            <div class="p-2 w-14 text-center">Nilai</div>
+                            <div class="p-2 w-16 text-right pr-4">Aksi</div>
+                        </div>
+                        <div id="grades-list-container" class="overflow-y-auto flex-1 max-h-40">
+                            <!-- Items will be injected here -->
+                            <div id="empty-grades-msg" class="text-center text-gray-400 py-8 text-xs italic">
+                                Belum ada data nilai masuk.
+                            </div>
+                            <table class="w-full text-xs md:text-sm hidden" id="grades-table">
+                                <tbody id="grades-list-body" class="divide-y divide-gray-50 text-gray-600"></tbody>
+                            </table>
+                        </div>
+                    </div>
+
+                    <!-- Summary Stats Footer -->
+                    <div
+                        class="bg-yellow-50 border border-yellow-100 rounded-xl p-3 flex justify-between items-center mt-auto">
+                        <div>
+                            <p class="text-[10px] uppercase text-gray-500 font-bold tracking-wide">Rata-rata</p>
+                            <div class="flex items-end gap-1">
+                                <p id="class-avg" class="text-2xl font-bold text-gray-800 leading-none">-</p>
+                                <span id="class-predikat" class="text-[10px] font-bold text-gray-400 mb-1"></span>
+                            </div>
+                        </div>
+                        <div class="text-right border-l border-yellow-200 pl-4">
+                            <p class="text-[10px] uppercase text-gray-500 font-bold tracking-wide">Siswa</p>
+                            <p id="student-count-grade" class="text-xl font-bold text-gray-800 leading-none">0</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- ALAT 5: PEMBAGIAN KELOMPOK -->
+            <div class="bg-white rounded-2xl shadow-lg overflow-hidden border-t-4 border-purple border-purple-500 card-anim md:col-span-2 xl:col-span-2"
+                style="animation-delay: 0.5s;">
+                <div class="p-6">
+                    <div class="flex items-center justify-between mb-4">
+                        <h2 class="text-lg font-bold flex items-center gap-2 text-gray-700">
+                            <i class="fas fa-users text-purple-500"></i> Acak Kelompok
+                        </h2>
+                        <button onclick="clearGroups()" class="text-xs text-gray-400 hover:text-purple-600 transition">
+                            <i class="fas fa-redo"></i> Reset
+                        </button>
+                    </div>
+
+                    <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+                        <!-- Input Section -->
+                        <div class="col-span-1">
+                            <label class="text-xs font-semibold text-gray-500 mb-1 block">Daftar Siswa</label>
+                            <textarea id="group-names-input"
+                                class="w-full p-2 bg-gray-50 border border-gray-200 rounded-lg text-xs focus:ring-2 focus:ring-purple-500 focus:outline-none resize-none h-32 mb-2"
+                                placeholder="Nama siswa akan otomatis muncul di sini jika sudah diisi di 'Acak Siswa'."></textarea>
+
+                            <div class="flex items-center gap-2 mb-3">
+                                <label class="text-xs text-gray-600">Jml Kelompok:</label>
+                                <input type="number" id="group-count" value="4" min="2" max="20"
+                                    class="w-16 border border-gray-300 rounded px-2 py-1 text-sm text-center focus:ring-purple-500 focus:outline-none">
+                            </div>
+
+                            <!-- Tombol Utama (Kiri) -->
+                            <button onclick="generateGroups()"
+                                class="w-full bg-purple-500 hover:bg-purple-600 text-white py-2 rounded-lg text-sm font-semibold transition shadow-md flex items-center justify-center gap-2">
+                                <i class="fas fa-random"></i> Acak Kelompok
+                            </button>
+                        </div>
+
+                        <!-- Result Section -->
+                        <div
+                            class="col-span-1 md:col-span-2 bg-purple-50 rounded-xl p-4 border border-purple-100 min-h-[160px] max-h-[300px] overflow-y-auto relative">
+                            <!-- Pesan Kosong & Tombol Tambahan -->
+                            <div id="group-empty-msg"
+                                class="h-full flex flex-col items-center justify-center text-gray-400 text-xs text-center">
+                                <i class="fas fa-cubes text-2xl mb-2 opacity-30"></i>
+                                <p class="mb-3">Belum ada kelompok terbentuk.</p>
+                                <!-- Tombol Tambahan (Di Tengah Hasil) -->
+                                <button onclick="generateGroups()"
+                                    class="bg-white border border-purple-300 text-purple-600 px-3 py-1 rounded-lg text-xs hover:bg-purple-50 transition shadow-sm font-medium">
+                                    <i class="fas fa-play"></i> Mulai Acak
+                                </button>
+                            </div>
+
+                            <div id="group-results-container" class="grid grid-cols-1 sm:grid-cols-2 gap-3 hidden">
+                                <!-- Group cards will appear here -->
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+        <!-- End Grid -->
+
+        <!-- Footer -->
+        <div class="mt-10 text-center text-gray-400 text-sm">
+            <p>&copy; 2026 Dashboard Guru Cerdas. Hak Cipta Dilindungi.</p>
+        </div>
+
+    </div>
+
+    <!-- UI COMPONENTS: MODAL & TOAST -->
+
+    <!-- Modal Confirm -->
+    <div id="modal-confirm"
+        class="hidden fixed inset-0 bg-black bg-opacity-50 z-50 flex items-center justify-center p-4 backdrop-blur-sm transition-opacity duration-300">
+        <div class="bg-white rounded-xl shadow-2xl p-6 max-w-sm w-full card-anim relative">
+            <h3 class="text-lg font-bold text-gray-800 mb-2">Konfirmasi</h3>
+            <p id="modal-msg" class="text-gray-600 mb-6 text-sm">Apakah Anda yakin?</p>
+            <div class="flex justify-end gap-3">
+                <button onclick="closeModal()"
+                    class="px-4 py-2 text-gray-500 hover:bg-gray-100 rounded-lg transition text-sm font-medium">Batal</button>
+                <button id="modal-yes-btn"
+                    class="px-4 py-2 bg-red-500 text-white rounded-lg hover:bg-red-600 transition shadow-md text-sm font-medium">Ya,
+                    Hapus</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Simple Toast Notification -->
+    <div id="toast"
+        class="fixed bottom-5 right-5 transform translate-y-20 opacity-0 transition-all duration-300 z-50 bg-gray-800 text-white px-5 py-3 rounded-lg shadow-xl flex items-center gap-3 border border-gray-700/50 backdrop-blur-md">
+        <i id="toast-icon" class="fas fa-info-circle text-lg"></i>
+        <span id="toast-msg" class="text-sm font-medium">Notifikasi</span>
+    </div>
+
+    <!-- MAIN SCRIPT IMPORT -->
+    <script type="module" src="/src/main.js"></script>
+
+</body>
+
+</html>
